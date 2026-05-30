@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CrowdWisdom</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="hero">
+      <div>
+        <h1>CrowdWisdom</h1>
+        <p>Запуск независимых OpenCode-агентов, сбор голосов и распределение ответов.</p>
+      </div>
+      <div class="badge">AGI example</div>
+    </section>
+
+    <section class="panel">
+      <h2>Задание</h2>
+      <label>
+        Вопрос
+        <textarea id="question" rows="4"></textarea>
+      </label>
+
+      <label>
+        Варианты ответа, каждый с новой строки
+        <textarea id="options" rows="5"></textarea>
+      </label>
+
+      <div class="grid">
+        <label>
+          Количество агентов
+          <input id="agentsCount" type="number" min="1" max="120" />
+        </label>
+
+        <label>
+          Модель
+          <select id="model"></select>
+        </label>
+      </div>
+
+      <div class="presetRow">
+        <button id="preset10Button" type="button" class="secondaryButton">10 агентов <span>Alt+1</span></button>
+        <button id="preset100Button" type="button" class="secondaryButton">100 агентов <span>Alt+0</span></button>
+        <button id="normalizeButton" type="button" class="secondaryButton">Выровнять по включенным тональностям</button>
+      </div>
+
+      <div class="checks">
+        <label><input id="shuffleOptions" type="checkbox" checked /> Перемешивать варианты для каждого агента</label>
+        <label><input id="diversify" type="checkbox" checked /> Использовать таблицу тональностей ниже</label>
+        <label><input id="useMock" type="checkbox" /> Mock-режим без OpenCode</label>
+      </div>
+
+      <details class="paramsBox" open>
+        <summary>Параметры тональностей, температуры и top_p</summary>
+        <p class="hint">Для 10 агентов удобно держать по 1 агенту на тональность. Для 100 агентов — по 10 на каждую. Температура и top_p записываются в динамический OpenCode-agent для каждой сессии.</p>
+        <div class="perspectiveTools">
+          <button id="resetPerspectivesButton" type="button" class="secondaryButton">Сбросить параметры</button>
+          <button id="disableZeroButton" type="button" class="secondaryButton">Отключить нулевые</button>
+        </div>
+        <div id="perspectivesList" class="perspectivesList"></div>
+      </details>
+
+      <button id="startButton">Запустить агентов</button>
+      <div id="message" class="message"></div>
+    </section>
+
+    <section class="panel" id="runPanel" hidden>
+      <div class="sectionHeader">
+        <h2>Результат</h2>
+        <a id="exportLink" href="#" target="_blank" hidden>Скачать JSON</a>
+      </div>
+      <div id="statusLine" class="statusLine"></div>
+      <div id="summary" class="summary"></div>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <section class="panel" id="agentsPanel" hidden>
+      <h2>Ответы агентов</h2>
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Статус</th>
+              <th>Тональность</th>
+              <th>Temp</th>
+              <th>Top P</th>
+              <th>Голос</th>
+              <th>OpenCode session</th>
+              <th>Уверенность</th>
+              <th>Объяснение</th>
+            </tr>
+          </thead>
+          <tbody id="agentsTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

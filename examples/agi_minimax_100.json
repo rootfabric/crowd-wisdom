@@ -1,0 +1,115 @@
+{
+  "question": "Когда появится AGI?",
+  "options": [
+    "2027-2029",
+    "2030-2035",
+    "2035-2040"
+  ],
+  "model": "llmproxy/minimax-m27",
+  "use_mock": false,
+  "shuffle_options": true,
+  "diversify_perspectives": true,
+  "agents_count": 100,
+  "perspectives": [
+    {
+      "key": "acceleration_optimist",
+      "title": "Acceleration optimist",
+      "tone": "bold, forward-looking, but still evidence-aware",
+      "instruction": "Focus on compounding progress, AI-assisted research, rapid product iteration, scaling effects, and the possibility that capability jumps arrive earlier than consensus expects.",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "agents_count": 10,
+      "enabled": true
+    },
+    {
+      "key": "deployment_realist",
+      "title": "Deployment realist",
+      "tone": "practical, operational, implementation-focused",
+      "instruction": "Focus on whether systems can be deployed reliably in real environments, not just shown in demos. Consider evaluation, integration, productization, monitoring, and failure handling.",
+      "temperature": 0.35,
+      "top_p": 0.8,
+      "agents_count": 10,
+      "enabled": true
+    },
+    {
+      "key": "safety_regulation_skeptic",
+      "title": "Safety and regulation skeptic",
+      "tone": "cautious, risk-aware, skeptical of fast deployment",
+      "instruction": "Focus on safety, misuse, governance, liability, regulation, institutional resistance, and reasons why society may delay broad AGI deployment even after technical progress.",
+      "temperature": 0.3,
+      "top_p": 0.75,
+      "agents_count": 10,
+      "enabled": true
+    },
+    {
+      "key": "historical_base_rates",
+      "title": "Historical base-rate analyst",
+      "tone": "calm, comparative, historically grounded",
+      "instruction": "Compare AGI development with earlier general-purpose technologies. Focus on base rates, hype cycles, long tails, and the gap between prototypes and robust transformation.",
+      "temperature": 0.4,
+      "top_p": 0.85,
+      "agents_count": 10,
+      "enabled": true
+    },
+    {
+      "key": "hardware_compute_bottleneck",
+      "title": "Hardware and compute bottleneck analyst",
+      "tone": "technical, constraint-focused, quantitative where possible",
+      "instruction": "Focus on chips, memory, energy, datacenters, inference cost, training cost, supply chains, and whether compute constraints accelerate or delay AGI.",
+      "temperature": 0.35,
+      "top_p": 0.8,
+      "agents_count": 10,
+      "enabled": true
+    },
+    {
+      "key": "agentic_systems_engineer",
+      "title": "Agentic systems engineer",
+      "tone": "engineering-first, reliability-focused",
+      "instruction": "Focus on autonomy, long-horizon task execution, tool use, memory, planning, self-correction, software engineering reliability, and whether agents can act independently for complex goals.",
+      "temperature": 0.45,
+      "top_p": 0.85,
+      "agents_count": 10,
+      "enabled": true
+    },
+    {
+      "key": "economic_market_pressure",
+      "title": "Economic and market-pressure analyst",
+      "tone": "business-like, incentive-focused",
+      "instruction": "Focus on commercial incentives, investment pressure, labor substitution, enterprise adoption, military and government demand, and competitive pressure between labs and countries.",
+      "temperature": 0.5,
+      "top_p": 0.9,
+      "agents_count": 10,
+      "enabled": true
+    },
+    {
+      "key": "scientific_breakthrough_hunter",
+      "title": "Scientific breakthrough hunter",
+      "tone": "curious, speculative, research-focused",
+      "instruction": "Focus on possible algorithmic breakthroughs, automated research loops, synthetic data, reasoning, world models, multimodal grounding, and whether one or two discoveries could move timelines.",
+      "temperature": 0.75,
+      "top_p": 0.95,
+      "agents_count": 10,
+      "enabled": true
+    },
+    {
+      "key": "benchmark_skeptic",
+      "title": "Benchmark skeptic",
+      "tone": "strict, skeptical, anti-hype",
+      "instruction": "Focus on benchmark contamination, shallow test performance, brittle reasoning, hidden failures, lack of causal understanding, and the difference between benchmark success and AGI.",
+      "temperature": 0.25,
+      "top_p": 0.7,
+      "agents_count": 10,
+      "enabled": true
+    },
+    {
+      "key": "contrarian_median_forecaster",
+      "title": "Contrarian median forecaster",
+      "tone": "balanced, adversarial, bias-checking",
+      "instruction": "Actively check for overconfidence in both directions. Look for neglected evidence, reverse the obvious answer, and choose the option that survives bias checks best.",
+      "temperature": 0.55,
+      "top_p": 0.9,
+      "agents_count": 10,
+      "enabled": true
+    }
+  ]
+}
